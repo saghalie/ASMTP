@@ -22,12 +22,12 @@
 typedef int BOOL;
 #endif
 
-#define SMTP_NO_SOCKET	      -1
+#define SMTP_NO_SOCKET	       -1
 #define SMTP_STATUS_REPLY     211
 #define SMTP_HELP_MESSAGE     214
 #define SMTP_SERVICE_READY    220
 #define SMTP_SERVICE_CLOSE    221
-#define SMTP_OK 	      250
+#define SMTP_OK 	          250
 #define SMTP_OK_FORWARD       251
 #define SMTP_SEND_MAIL	      354
 #define SMTP_CRASH_CLOSE      421
@@ -45,11 +45,11 @@ typedef int BOOL;
 #define SMTP_BAD_MBOX_SYNTAX  553
 #define SMTP_TX_FAILURE       554
 
-#define USERID_LEN 16
-#define USERNAME_LEN 64
-#define HOSTNAME_LEN 256
-#define CMDBUF_SIZE 512
-#define DATBUF_SIZE 1024
+#define USERID_LEN             16
+#define USERNAME_LEN           64
+#define HOSTNAME_LEN          256
+#define CMDBUF_SIZE           512
+#define DATBUF_SIZE          1024
 
 // Blocking, IPv4 SMTP client for trusted, unauthenticated relays only.
 // One task/thread per instance; do not share Amiga socket bases across tasks.
