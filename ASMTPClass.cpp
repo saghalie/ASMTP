@@ -11,11 +11,7 @@
 **   Uses BSD sockets (Amiga bsdsocket.library)
 **
 **		File created 2005 - can't remember the exact date.
-**
-**       YOU CAN DO ANYTHING WITH THIS CODE THAT YOU WANT TO DO.  JUST REMEMBER,
-**       TROY E BOUCHARD WILL BEAR ABSOLUTELY NO RESPONSIBILITY FOR THE USE, 
-**       MISUSE, INABILITY TO USE OR INABLITY TO UNDERSTAND ANY OR ALL PARTS OF 
-**       THIS CODE.  ENJOY IT IN GOOD HEALTH.                                   
+**                                
 */
 
 #include "ASMTPClass.h"
