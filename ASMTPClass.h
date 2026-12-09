@@ -10,12 +10,7 @@
 **
 **		File create 2005 - can't remember the exact date.
 **
-**   C++ Class SMTP Send Mail Utility.
-**
-**       YOU CAN DO ANYTHING WITH THIS CODE THAT YOU WANT TO DO.  JUST REMEMBER,
-**       TROY E BOUCHARD WILL BEAR ABSOLUTELY NO RESPONSIBILITY FOR THE USE, 
-**       MISUSE, INABILITY TO USE OR INABLITY TO UNDERSTAND ANY OR ALL PARTS OF 
-**       THIS CODE.  ENJOY IT IN GOOD HEALTH.                                   
+**   C++ Class SMTP Send Mail Utility.                                  
 */
 
 #ifndef ASMTP_CLASS_H
