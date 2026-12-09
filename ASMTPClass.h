@@ -6,7 +6,7 @@
 **
 **   DESC: H Module for Amiga SMTP C++ Class
 **
-**   Requires the Miami SDK netincludes
+**   Uses BSD sockets (Amiga bsdsocket.library)
 **
 **		File create 2005 - can't remember the exact date.
 **
@@ -18,42 +18,14 @@
 **       THIS CODE.  ENJOY IT IN GOOD HEALTH.                                   
 */
 
-extern "C" {
-/* System */
-#include <exec/types.h> 	  // For GLOBAL, USHORT, UBYTE etc...
-#include <clib/exec_protos.h>	  // Protos for OpenLibrary() etc...
-#include <exec/memory.h>	  // For MEMF_PUBLIC etc...
-#include <clib/alib_protos.h>	  // Protos for DoMethod().
+#ifndef ASMTP_CLASS_H
+#define ASMTP_CLASS_H
 
-#include <dos/dos.h>		  // For SYStem output.
-#include <graphics/gfxmacros.h>   // For Graphics.
-#include <workbench/workbench.h>  // For Workbench related.
-#include <libraries/gadtools.h>   // For struct NewMenu and sundry.
-
-#include <proto/dos.h>
-#include <proto/exec.h>
-#include <proto/intuition.h>
-
-/* Prototypes */
-#include <clib/dos_protos.h>
-#include <clib/icon_protos.h>
-#include <clib/graphics_protos.h>
-#include <clib/intuition_protos.h>
-#include <clib/gadtools_protos.h>
-#include <clib/utility_protos.h>
-#include <clib/asl_protos.h>
-
-#include <stdlib.h>
-#include <strings.h>
-#include <stdio.h>
-#include <time.h>
-#include <sys/dir.h>
-#include <dos/stdio.h>
-#include <dos/dosextens.h>
-}
-
-#ifndef SMTP_RC_CODES
-#define SMTP_RC_CODES
+#ifdef ASMTP_AMIGA
+#include <exec/types.h>
+#else
+typedef int BOOL;
+#endif
 
 #define SMTP_NO_SOCKET	      -1
 #define SMTP_STATUS_REPLY     211
@@ -78,30 +50,34 @@ extern "C" {
 #define SMTP_BAD_MBOX_SYNTAX  553
 #define SMTP_TX_FAILURE       554
 
-#endif // SMTP_RC_CODES
-
-#define USERID_LEN    16
-#define USERNAME_LEN  64
+#define USERID_LEN 16
+#define USERNAME_LEN 64
 #define HOSTNAME_LEN 256
-#define CMDBUF_SIZE  512
+#define CMDBUF_SIZE 512
 #define DATBUF_SIZE 1024
 
-struct hostent * HostAddr;
-
-class ASMTPSocket
-{
-   public:
-      ASMTPSocket();
-      ~ASMTPSocket();
-
-      BOOL CreateS();
-      BOOL ConnectS(UBYTE HostAddr, int Port);
-      void CloseS();
-
-   protected:
-      BOOL ConnectS( (struct sockaddr*) aSockAddr, int SockAddrLen);
-      struct sockaddr_in INetSocketAddr;
-      long hSocket;
-
-//   private:
+// Blocking, IPv4 SMTP client for trusted, unauthenticated relays only.
+// One task/thread per instance; do not share Amiga socket bases across tasks.
+class ASMTPSocket {
+public:
+    ASMTPSocket();
+    ~ASMTPSocket();
+    BOOL CreateS();
+    BOOL ConnectS(const char *host, int port);
+    void CloseS();
+    BOOL SendMail(const char *helo, const char *from, const char *to,
+                  const char *subject, const char *body);
+    const char *LastError() const { return error; }
+private:
+    ASMTPSocket(const ASMTPSocket &);
+    ASMTPSocket &operator=(const ASMTPSocket &);
+    long hSocket;
+    BOOL ready;
+    BOOL network;
+    char error[DATBUF_SIZE];
+    BOOL fail(const char *message);
+    BOOL writeAll(const char *data, unsigned long size);
+    int reply();
+    BOOL command(const char *line, int expected, int alternate = -1);
 };
+#endif
